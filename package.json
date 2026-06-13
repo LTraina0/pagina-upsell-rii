@@ -1,0 +1,11 @@
+{
+  "name": "pagina-upsell-rii",
+  "version": "1.0.0",
+  "description": "Página de Upsell do Regulamento Interno Inteligente",
+  "scripts": {
+    "dev": "browser-sync start --server --files \"index.html, assets/*\" --open"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.3"
+  }
+}

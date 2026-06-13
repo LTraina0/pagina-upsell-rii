@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão Estratégica do Regulamento Interno - LegalAdvise</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="assets/mockup-rii-review-ugc.jpg">
+<meta name="theme-color" content="#0b100d">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --site-font: "Google Sans", "Product Sans", Arial, sans-serif;
+  --gold: #e6c275;
+  --gold-dim: #c5a359;
+  --gold-soft: rgba(230, 194, 117, 0.08);
+  --surface: #121411;
+  --surface-elevated: #181a17;
+  --surface-high: #1e201d;
+  --text-primary: #e3e3de;
+  --text-secondary: #a8a49a;
+  --text-muted: #6b665e;
+  --border-subtle: rgba(230,194,117,0.08);
+  --border-medium: rgba(230,194,117,0.15);
+}
+body {
+  scroll-behavior: smooth;
+  font-family: var(--site-font);
+  background:
+    linear-gradient(145deg, rgba(230,194,117,0.055) 0%, rgba(230,194,117,0) 28%),
+    linear-gradient(215deg, rgba(37,61,47,0.28) 0%, rgba(12,16,13,0) 42%),
+    linear-gradient(180deg, #080d0a 0%, #111610 36%, #0e120d 72%, #070b08 100%);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  letter-spacing: normal !important;
+}
+.gold-gradient { background: linear-gradient(135deg, #e6c275 0%, #c5a359 100%); }
+.gold-text-gradient {
+  background: linear-gradient(135deg, #e6c275 0%, #c5a359 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-padding { padding-top: 96px; padding-bottom: 96px; }
+@media (max-width: 767px) { .section-padding { padding-top: 64px; padding-bottom: 64px; } }
+.container-main {
+  max-width: 1200px; margin-left: auto; margin-right: auto;
+  padding-left: 24px; padding-right: 24px;
+}
+@media (max-width: 767px) { .container-main { padding-left: 20px; padding-right: 20px; } }
+.text-headline-xl {
+  font-size: clamp(28px, 5vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: 0;
+}
+.text-headline-lg {
+  font-size: clamp(24px, 4vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: 0;
+}
+.text-headline-md {
+  font-size: clamp(20px, 3vw, 28px); line-height: 1.3; font-weight: 600;
+}
+.text-body-lg { font-size: 18px; line-height: 1.7; font-weight: 400; }
+.text-body-md { font-size:  17px; line-height: 1.7; font-weight: 400; }
+.text-body-sm { font-size:  15px; line-height: 1.6; font-weight: 400; }
+.text-label {
+  font-size: 12px; line-height: 1.2; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.card-premium {
+  background: rgba(24, 26, 23, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card-premium:hover { border-color: var(--border-medium); transform: translateY(-2px); }
+.product-mockup {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid var(--border-medium);
+  background: var(--surface-high);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.product-mockup img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.product-mockup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,13,10,0) 45%, rgba(8,13,10,0.74) 100%);
+  pointer-events: none;
+}
+.product-mockup-badge {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--gold);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0,0,0,.6);
+}
+.product-mockup-sheet {
+  min-height: 190px;
+  border-radius: 12px;
+  border: 1px solid rgba(230,194,117,0.18);
+  background: linear-gradient(180deg, rgba(227,227,222,0.08), rgba(227,227,222,0.02));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+}
+.product-mockup-lines span {
+  display: block;
+  height: 8px;
+  border-radius: 100px;
+  background: rgba(227,227,222,0.16);
+  margin-top: 10px;
+}
+.product-mockup-lines span:nth-child(2) { width: 82%; }
+.product-mockup-lines span:nth-child(3) { width: 64%; }
+.card-deliverable {
+  position: relative; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border-subtle); background: var(--surface-elevated);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.22);
+}
+.card-deliverable::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8,12,9,0.12) 0%, rgba(8,12,9,0.62) 48%, rgba(8,12,9,0.96) 100%),
+    linear-gradient(90deg, rgba(8,12,9,0.72) 0%, rgba(8,12,9,0.08) 58%);
+  z-index: 1; pointer-events: none;
+}
+.card-deliverable .card-image { position: absolute; inset: 0; z-index: 0; }
+.card-deliverable .card-image img {
+  width: 100%; height: 100%; object-fit: cover; opacity: 0.54;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.card-deliverable:hover .card-image img { opacity: 0.66; transform: scale(1.035); }
+.card-deliverable .card-content {
+  position: relative; z-index: 2; padding: 40px 32px;
+  display: flex; flex-direction: column; height: 100%; min-height: 280px;
+}
+@media (max-width: 767px) {
+  .card-deliverable .card-content { padding: 28px 24px; min-height: 240px; }
+}
+.list-check li {
+  position: relative; padding-left: 32px; margin-bottom: 14px;
+  line-height: 1.6; color: var(--text-secondary);
+}
+.list-check li::before {
+  content: 'check_circle'; font-family: 'Material Symbols Outlined';
+  position: absolute; left: 0; top: 1px; font-size: 20px;
+  color: var(--gold); font-variation-settings: 'FILL' 1;
+}
+.list-cancel li {
+  position: relative; padding-left: 32px; margin-bottom: 14px;
+  line-height: 1.6; color: var(--text-secondary);
+}
+.list-cancel li::before {
+  content: 'cancel'; font-family: 'Material Symbols Outlined';
+  position: absolute; left: 0; top: 1px; font-size: 20px;
+  color: #ffb4ab; font-variation-settings: 'FILL' 1;
+}
+.stepper-desktop {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative;
+}
+.stepper-desktop::before {
+  content: ''; position: absolute; top: 16px; left: 16.66%; right: 16.66%;
+  height: 1px; background: rgba(230,194,117,0.15); z-index: 0;
+}
+.stepper-desktop .step-progress {
+  position: absolute; top: 16px; left: 16.66%; width: 33.33%;
+  height: 1px; background: var(--gold); z-index: 0; }
+.step-item { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.step-badge {  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+}
+.step-badge.done { background: var(--gold); color: #121411; }
+.step-badge.active { background: transparent; border: 2px solid var(--gold); color: var(--gold); box-shadow: 0 0 0 4px rgba(230,194,117,0.08); }
+.step-badge.pending { background: transparent; border: 1px solid rgba(230,194,117,0.2); color: var(--text-muted); }
+.step-label { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; text-align: center; line-height: 1.35; max-width: 140px; }
+.step-label.done { color: var(--gold); }
+.step-label.active { color: var(--gold); }
+.step-label.pending { color: var(--text-muted); }
+.stepper-mobile { display: none; }
+@media (max-width: 767px) {
+  .stepper-desktop { display: none; }
+  .stepper-mobile { display: none; }
+  .stepper-mobile::before {
+    content: ''; position: absolute; top: 18px; bottom: 18px; left: 15px;
+    width: 1px; background: rgba(230,194,117,0.12); z-index: 0;
+  }
+  .stepper-mobile .step-progress-mobile {
+    position: absolute; top: 18px; left: 15px; width: 1px; height: 50%; background: var(--gold); z-index: 0;
+  }
+  .step-item-mobile { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 14px; padding-bottom: 20px; }
+  .step-item-mobile:last-child { padding-bottom: 0; }
+  .step-badge-mobile { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .step-content-mobile { padding-top: 2px; }
+  .step-content-mobile .step-title { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 3px; }
+  .step-content-mobile .step-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+}
+.timeline-line {
+  position: absolute; left: 31px; top: 48px; bottom: 48px; width: 1px;
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(230,194,117,0.15) 100%);
+}
+@media (max-width: 767px) { .timeline-line { left: 19px; top: 36px; bottom: 36px; } }
+.guarantee-number {
+  font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #e6c275 0%, #c5a359 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.guarantee-days { font-size: 15px; font-weight: 500; letter-spacing: 0.05em; color: var(--text-muted); }
+@media (max-width: 767px) { .guarantee-number { font-size: 56px; } }
+.guarantee-section {
+  padding: 72px 0 64px;
+  border-top: 1px solid var(--border-subtle);
+}
+.guarantee-content {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+.guarantee-seal {
+  width: 176px;
+  height: 176px;
+  object-fit: contain;
+  margin: 0 auto 28px;
+  opacity: 0.9;
+  display: block;
+}
+.guarantee-title {
+  margin-bottom: 22px;
+}
+.guarantee-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.guarantee-copy p {
+  margin: 0;
+}
+.guarantee-cta-section {
+  padding: 34px 0 42px;
+  border-top: 0;
+  background: linear-gradient(180deg, rgba(230, 194, 117, 0.02), rgba(230, 194, 117, 0));
+}
+.guarantee-cta-wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+.guarantee-cta-button {
+  min-width: min(100%, 460px);
+  padding: 16px 36px;
+  font-size: 16px;
+}
+.guarantee-cta-note {
+  max-width: 560px;
+  margin: 16px auto 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (max-width: 767px) {
+  .guarantee-section {
+    padding: 56px 0 48px;
+  }
+  .guarantee-seal {
+    width: 144px;
+    height: 144px;
+    margin-bottom: 22px;
+  }
+  .guarantee-title {
+    margin-bottom: 18px;
+  }
+  .guarantee-copy {
+    gap: 18px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .guarantee-cta-section {
+    padding: 28px 0 34px;
+  }
+  .guarantee-cta-button {
+    min-width: 0;
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+  .guarantee-cta-note {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+}
+.quote-card {
+  background: rgba(24, 26, 23, 0.4); border: 1px solid var(--border-subtle);
+  border-radius: 12px; padding: 28px; transition: all 0.3s ease;
+}
+.quote-card:hover { border-color: var(--border-medium); background: rgba(24, 26, 23, 0.6); }
+button.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #e6c275 0%, #c5a359 100%);
+  color: #121411; font-weight: 800; font-size: clamp(14px, 1.35vw, 17px); padding: 18px 40px;
+  white-space: nowrap;
+  border-radius: 999px; border: none; cursor: pointer; transition: all 0.3s ease;
+  letter-spacing: 0.02em; box-shadow: 0 4px 20px rgba(230,194,117,0.15);
+  max-width: 100%;
+  line-height: 1;
+  text-align: center;
+}
+button.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(230,194,117,0.25); }
+button.btn-primary:active { transform: scale(0.98); }
+.cta-label-short { display: none; }
+@media (max-width: 767px) {
+  button.btn-primary {
+    width: 100%;
+    padding: 16px clamp(14px, 4vw, 20px);
+    font-size: clamp(12px, 3.45vw, 14px);
+    white-space: nowrap;
+    border-radius: 999px;
+  }
+  .cta-label-long { display: none; }
+  .cta-label-short { display: inline; }
+}
+.secure-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  vertical-align: middle;
+}
+.secure-line .material-symbols-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+.price-panel {
+  border: 0;
+  background:
+    linear-gradient(180deg, rgba(230,194,117,0.07), rgba(230,194,117,0.025)),
+    rgba(230,194,117,0.02);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
+}
+.checkout-card {
+  border-color: rgba(230,194,117,0.06);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.28);
+}
+.pain-item {
+  padding: 20px 24px; border-left: 2px solid rgba(255, 180, 171, 0.3);
+  background: rgba(255, 180, 171, 0.03); border-radius: 0 12px 12px 0;
+  transition: all 0.3s ease;
+}
+.pain-item:hover { background: rgba(255, 180, 171, 0.06); }
+.gain-item {
+  padding: 20px 24px; border-left: 2px solid rgba(230, 194, 117, 0.3);
+  background: rgba(230, 194, 117, 0.03); border-radius: 0 12px 12px 0;
+  transition: all 0.3s ease;
+}
+.gain-item:hover { background: rgba(230, 194, 117, 0.06); }
+::selection { background: rgba(230, 194, 117, 0.25); color: #fff; }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.divider-gold { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto; }
+
+.gold-heading {
+  background: linear-gradient(135deg, #e6c275 0%, #c5a359 50%, #e6c275 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gold-shimmer 4s ease-in-out infinite;
+}
+@keyframes gold-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Footer from Figma */
+.footer-figma {
+  background: rgba(230, 194, 117, 0.018);
+  border-top: 0.667px solid rgba(212, 175, 55, 0.1);
+  color: #7a756d;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40.66px 180px 46.01px;
+}
+.footer-figma-container {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.footer-figma-logo-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.footer-figma-logo {
+  width: 139.98px;
+  max-width: 140px;
+  height: 71px;
+  object-fit: contain;
+  display: block;
+}
+.footer-figma-copy,
+.footer-figma-legal {
+  margin: 0;
+  color: #7a756d;
+  font-family: var(--site-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20.8px;
+  text-align: center;
+  word-break: break-word;
+}
+.footer-figma-copy {
+  padding-top: 14px;
+}
+.footer-figma-email {
+  color: #c9a43a;
+  text-decoration: none;
+}
+.footer-figma-email:hover,
+.footer-figma-email:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-figma-mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .footer-figma {
+    padding: 40.67px 0 46px;
+  }
+  .footer-figma-container {
+    padding: 0 14px;
+  }
+  .footer-figma-copy,
+  .footer-figma-legal {
+    font-size: 15px;
+    line-height: 23.25px;
+  }
+  .footer-figma-copy {
+    padding-top: 13.455px;
+  }
+  .footer-figma-desktop {
+    display: none;
+  }
+  .footer-figma-mobile {
+    display: inline;
+  }
+}
+
+/* Sticky decline bar */
+.decline-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(18, 20, 17, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(230,194,117,0.06);
+  padding: 12px 20px;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+.decline-bar.visible {
+  transform: translateY(0);
+}
+.decline-bar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.decline-bar-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.decline-bar-link {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-medium);
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+.decline-bar-link:hover {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+}
+@media (max-width: 767px) {
+  .decline-bar {
+    padding: 10px 16px;
+  }
+  .decline-bar-content {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+  .decline-bar-text {
+    font-size: 12px;
+  }
+  .decline-bar-link {
+    font-size: 12px;
+  }
+}
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee-scroll 25s linear infinite;
+  will-change: transform;
+}
+.marquee-text {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 40px;
+  font-size: 18px;
+}
+@media (max-width: 767px) {
+  .marquee-text {
+    font-size: 16px;
+    padding-right: 40px;
+  }
+  .marquee-track {
+    animation-duration: 18s;
+  }
+}
+.marquee-highlight {
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  font-size: 18px;
+}
+.marquee-sub {
+  color: rgba(255,255,255,0.9);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+}
+.marquee-separator {
+  color: rgba(255,255,255,0.5);
+  font-size: 22px;
+  padding: 0 8px;
+  line-height: 1;
+}
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+/* Decline toast - popup sutil */
+.decline-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: rgba(30, 32, 29, 0.42);
+  border: 1px solid rgba(230, 194, 117, 0.08);
+  border-radius: 999px;
+  font-size: 13px;
+  color: #a8a49a;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  line-height: 1.4;
+  text-align: center;
+}
+.decline-toast:hover {
+  border-color: rgba(230, 194, 117, 0.22);
+  color: #e3e3de;
+  background: rgba(30, 32, 29, 0.7);
+}
+.decline-toast-icon {
+  font-size: 16px;
+  color: rgba(230, 194, 117, 0.58);
+}
+@media (max-width: 767px) {
+  .decline-toast {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+    padding: 9px 14px;
+    border-radius: 999px;
+  }
+}
+</style>
+</head>
+<body class="text-on-surface" style="min-height: 100vh;">
+
+<!-- Section 1: Urgency Banner -->
+<section style="background: #c41e1e; overflow: hidden;">
+  <div class="marquee-container py-3 md:py-4">
+    <div class="marquee-track">
+      <span class="marquee-text">
+        <span class="marquee-highlight">Espere! Sua compra ainda não está concluída</span>
+        <span class="marquee-separator"> 🚨 </span>
+        <span class="marquee-sub">Antes de acessar o seu Regulamento Interno Inteligente, continue nesta página, caso contrário essa oportunidade ficará para trás.</span>
+        <span class="marquee-separator"> 🚨 </span>
+      </span>
+      <span class="marquee-text">
+        <span class="marquee-highlight">Espere! Sua compra ainda não está concluída</span>
+        <span class="marquee-separator"> 🚨 </span>
+        <span class="marquee-sub">Antes de acessar o seu Regulamento Interno Inteligente, continue nesta página, caso contrário essa oportunidade ficará para trás.</span>
+        <span class="marquee-separator"> 🚨 </span>
+      </span>
+      <span class="marquee-text">
+        <span class="marquee-highlight">Espere! Sua compra ainda não está concluída</span>
+        <span class="marquee-separator"> 🚨 </span>
+        <span class="marquee-sub">Antes de acessar o seu Regulamento Interno Inteligente, continue nesta página, caso contrário essa oportunidade ficará para trás.</span>
+        <span class="marquee-separator"> 🚨 </span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Progress Stepper -->
+<nav class="pt-8 pb-6 md:pt-12 md:pb-8">
+  <div class="container-main">
+    <div class="stepper-desktop max-w-2xl mx-auto">
+      <div class="step-progress"></div>
+      <div class="step-item"><div class="step-badge done"><span class="material-symbols-outlined text-base">check</span></div><span class="step-label done">Regulamento Interno Inteligente</span></div>
+      <div class="step-item"><div class="step-badge active">2</div><span class="step-label active">Revisão Estratégica</span></div>
+      <div class="step-item"><div class="step-badge pending">3</div><span class="step-label pending">Compra concluída</span></div>
+    </div>
+    <div class="stepper-mobile max-w-md mx-auto">
+      <div class="step-progress-mobile"></div>
+      <div class="step-item-mobile"><div class="step-badge-mobile done gold-gradient"><span class="material-symbols-outlined text-sm" style="color:#121411;">check</span></div><div class="step-content-mobile"><p class="step-title" style="color:var(--gold);">Regulamento Interno Inteligente</p><p class="step-desc">Etapa concluída</p></div></div>
+      <div class="step-item-mobile"><div class="step-badge-mobile active" style="border:2px solid var(--gold);color:var(--gold);">2</div><div class="step-content-mobile"><p class="step-title" style="color:var(--gold);">Revisão Estratégica</p><p class="step-desc">Você está aqui</p></div></div>
+      <div class="step-item-mobile"><div class="step-badge-mobile pending" style="border:1px solid rgba(230,194,117,0.2);color:var(--text-muted);">3</div><div class="step-content-mobile"><p class="step-title" style="color:var(--text-muted);">Compra concluída</p><p class="step-desc">Aguardando confirmação</p></div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Section 3: Hero -->
+<section class="pt-4 pb-16 md:pt-6 md:pb-24">
+  <div class="container-main text-center">
+    <h1 class="text-headline-xl gold-text-gradient mb-6 md:mb-8 max-w-[900px] mx-auto">Antes de apresentar o Regulamento Interno<br class="hidden md:inline">para sua equipe, tenha um olhar técnico<br class="hidden md:inline">sobre o documento.</h1>
+    <p class="text-body-lg text-secondary mb-10 md:mb-12 max-w-[800px] mx-auto">Nossa equipe revisa os pontos que podem gerar dúvida, ruído ou insegurança<br class="hidden md:inline">antes da implementação.</p>
+    <div class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border border-white/5">
+      <div class="group relative cursor-pointer overflow-hidden">
+        <div class="aspect-video w-full" style="background: var(--surface-high);"></div>
+        <div class="absolute inset-0 flex items-center justify-center transition-all duration-300">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full gold-gradient flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
+            <span class="material-symbols-outlined text-4xl md:text-5xl" style="color:#121411;">play_arrow</span>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full p-5 md:p-6" style="background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);">
+          <p class="text-white text-label">Assistir Vídeo de Apresentação</p>
+        </div>
+      </div>
+    </div>
+    <p class="text-body-sm text-muted mt-8 max-w-2xl mx-auto text-center" style="font-size: 17px;">Você só verá esta página uma única vez; portanto, leia com atenção e assista ao vídeo antes de concluir sua compra.</p>
+  </div>
+</section>
+
+<!-- Section 4: Offer Box -->
+<section class="section-padding border-t border-b" style="border-color: var(--border-subtle);">
+  <div class="container-main">
+    <div class="card-premium max-w-2xl mx-auto p-8 md:p-12 text-center">
+      <span class="text-label inline-block mb-4" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 6px 16px; border-radius: 100px;">Oferta Exclusiva de Upgrade</span>
+      <div class="w-full max-w-md mx-auto mb-6">
+        <div class="product-mockup" aria-label="Mockup realista da revisão de 1 Regulamento Interno preenchido">
+          <img src="assets/mockup-rii-review-ugc.jpg" alt="Mesa de trabalho com tablet exibindo um único regulamento interno em revisão" width="1376" height="768" decoding="async">
+          <span class="product-mockup-badge"><span class="material-symbols-outlined text-base">fact_check</span>Revisão de 1 regulamento</span>
+        </div>
+      </div>
+      <h2 class="text-headline-lg mb-4 gold-heading">Adicione a Revisão Estratégica ao seu pedido</h2>
+      <div class="divider-gold mb-6"></div>
+      <p class="text-body-md text-secondary mb-4">Você não precisa preencher o regulamento agora. Você garante a revisão hoje, acessa o Regulamento Interno Inteligente, adapta o modelo para a realidade da sua empresa e envia o documento preenchido depois.</p>
+      <p class="text-body-sm text-muted mb-10" style="font-size: 17px;">Prazo para envio: até <span class="font-semibold" style="color: var(--gold);">60 dias</span> após a compra.</p>
+      <div class="mb-6"><button class="btn-primary"><span class="cta-label-long">SIM, QUERO A REVISÃO ESTRATÉGICA</span><span class="cta-label-short">QUERO A PROPOSTA</span></button></div>
+      <div class="mb-8"><span class="secure-line text-body-sm" style="font-size: 16px;"><span class="material-symbols-outlined">lock</span><span>Transação 100% segura com criptografia bancária.</span></span></div>
+      <div class="rounded-xl p-4 md:p-6 text-center" style="background: rgba(230,194,117,0.03); border: 1px solid var(--border-subtle);">
+        <p class="text-body-sm mb-3" style="color: var(--gold-dim); font-size: 15px;">Para revisar meu regulamento antes de apresentar à equipe. Você terá até 60 dias para preencher e enviar o documento.</p>
+          <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1"><span class="text-body-sm text-muted" style="font-size: 14px;">Processado com segurança por</span><img src="assets/Logo+hotmart+branco-640w.webp" alt="Hotmart" class="h-5 w-auto inline-block flex-shrink-0" style="opacity: 0.85;" width="640" height="153" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Justification -->
+<section class="section-padding">
+  <div class="container-main">
+    <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+      <h2 class="text-headline-lg mb-5 gold-heading">Por que essa revisão existe?</h2>
+      <div class="divider-gold mb-6"></div>
+      <p class="text-body-md text-secondary">Empresários que compram o Regulamento Interno Inteligente normalmente querem organizar a empresa, fazer tudo certo e evitar erros na implementação. Mas, depois de preencher o modelo, é comum surgirem dúvidas como:</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10 md:gap-12 max-w-5xl mx-auto">
+      <div>
+        <div class="flex items-center gap-2 mb-6">
+          <span class="material-symbols-outlined text-error">warning</span>
+          <h3 class="text-label text-error">O que muitos pensam...</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="pain-item"><p class="text-error font-medium text-body-sm" style="font-size: 17px;">"Será que preenchi certo?"</p></div>
+          <div class="pain-item"><p class="text-error font-medium text-body-sm" style="font-size: 17px;">"Será que deixei algo importante de fora?"</p></div>
+          <div class="pain-item"><p class="text-error font-medium text-body-sm" style="font-size: 17px;">"Será que minha equipe vai entender essas regras?"</p></div>
+          <div class="pain-item"><p class="text-error font-medium text-body-sm" style="font-size: 17px;">"Será que esse documento serve para a realidade da minha empresa?"</p></div>
+          <div class="pain-item"><p class="text-error font-medium text-body-sm" style="font-size: 17px;">"Será que eu posso apresentar esse regulamento assim?"</p></div>
+          <div class="pain-item"><p class="text-error font-medium text-body-sm" style="font-size: 17px;">"Será que existe algum ponto que pode gerar problema depois?"</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center gap-2 mb-6">
+          <span class="material-symbols-outlined" style="color: var(--gold);">verified</span>
+          <h3 class="text-label" style="color: var(--gold);">A realidade estratégica...</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="gain-item"><p class="font-medium text-body-sm" style="color: var(--gold-dim); font-size: 17px;">Foi para responder essas dúvidas que criamos a Revisão Estratégica de Implementação do Regulamento Interno.</p></div>
+          <div class="gain-item"><p class="font-medium text-body-sm" style="color: var(--gold-dim); font-size: 17px;">Ela foi pensada para quem quer sair do modelo pronto e chegar à implementação com mais clareza, critério e segurança.</p></div>
+          <div class="gain-item"><p class="font-medium text-body-sm" style="color: var(--gold-dim); font-size: 17px;">Essa revisão ajuda você a enxergar lacunas, excessos, pontos sensíveis e possíveis dificuldades antes de apresentar as regras para a equipe.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="text-body-sm text-muted text-center max-w-3xl mx-auto mt-12 md:mt-16" style="font-size: 17px;">Essa revisão não é obrigatória. Você pode usar o Regulamento Interno Inteligente sozinho. Mas, se você quer um olhar técnico antes de apresentar o documento para os empregados, essa é a oportunidade de adicionar essa análise ao seu pedido agora.</p>
+
+    <!-- Decline toast sutil -->
+    <div class="text-center mt-10">
+      <button class="decline-toast" onclick="scrollToNoThanks(); return false;">
+        <span class="material-symbols-outlined decline-toast-icon">close</span>
+        <span>Não quero esta oferta, continuar apenas com a compra principal.</span>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- Section 5.5: Quotes -->
+<section class="section-padding border-t" style="border-color: var(--border-subtle);">
+  <div class="container-main">
+    <div class="text-center mb-12 md:mb-16">
+<h2 class="text-headline-lg gold-heading">Essa revisão é para você que pensa:</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      <div class="quote-card"><span class="material-symbols-outlined text-2xl mb-3 block" style="color: var(--gold); opacity: 0.5;">format_quote</span><p class="text-body-md text-secondary italic" style="font-size: 17px;">"Eu quero fazer tudo certo, mas tenho medo de cometer erros."</p></div>
+      <div class="quote-card"><span class="material-symbols-outlined text-2xl mb-3 block" style="color: var(--gold); opacity: 0.5;">format_quote</span><p class="text-body-md text-secondary italic" style="font-size: 17px;">"Minha empresa precisa se organizar com urgência."</p></div>
+      <div class="quote-card"><span class="material-symbols-outlined text-2xl mb-3 block" style="color: var(--gold); opacity: 0.5;">format_quote</span><p class="text-body-md text-secondary italic" style="font-size: 17px;">"Não quero apresentar um documento confuso para a equipe."</p></div>
+      <div class="quote-card"><span class="material-symbols-outlined text-2xl mb-3 block" style="color: var(--gold); opacity: 0.5;">format_quote</span><p class="text-body-md text-secondary italic" style="font-size: 17px;">"Tenho medo de deixar alguma regra importante de fora."</p></div>
+      <div class="quote-card"><span class="material-symbols-outlined text-2xl mb-3 block" style="color: var(--gold); opacity: 0.5;">format_quote</span><p class="text-body-md text-secondary italic" style="font-size: 17px;">"Não quero ter uma falsa sensação de segurança."</p></div>
+      <div class="quote-card"><span class="material-symbols-outlined text-2xl mb-3 block" style="color: var(--gold); opacity: 0.5;">format_quote</span><p class="text-body-md text-secondary italic" style="font-size: 17px;">"Já tive problema trabalhista e não quero passar por isso de novo."</p></div>
+      <div class="quote-card md:col-span-2 lg:col-span-1 lg:col-start-2"><span class="material-symbols-outlined text-2xl mb-3 block" style="color: var(--gold); opacity: 0.5;">format_quote</span><p class="text-body-md text-secondary italic" style="font-size: 17px;">"Eu quero fazer tudo certo, mas tenho medo de cometer erros."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Deliverables -->
+<section class="section-padding border-t" style="border-color: var(--border-subtle);">
+  <div class="container-main">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-headline-lg mb-4 gold-heading">O que você recebe</h2>
+      <div class="divider-gold mb-5"></div>
+      <p class="text-body-md text-secondary max-w-2xl mx-auto">Uma revisão humana do seu regulamento preenchido, com análise técnica, devolutiva objetiva e encontro online para orientar a implementação.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      <div class="card-deliverable">
+        <div class="card-image"><img src="assets/card-revisao-humana.jpg" alt="Documento de regulamento sendo revisado manualmente em uma mesa de trabalho" loading="lazy" decoding="async" width="1376" height="768"></div>
+        <div class="card-content">
+          <span class="text-label mb-auto self-start" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 4px 12px; border-radius: 100px;">Item 01</span>
+          <div class="mt-6">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Revisão humana do regulamento</h3>
+            <div class="w-8 h-px mb-4" style="background: var(--border-medium);"></div>
+            <p class="text-body-sm text-secondary" style="font-size: 17px;">Nossa equipe técnica irá analisar 1 Regulamento Interno preenchido a partir do modelo que você acabou de comprar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-deliverable">
+        <div class="card-image"><img src="assets/card-mapa-ajustes.jpg" alt="Documento com marcações e checklist para mapa de ajustes prioritários" loading="lazy" decoding="async" width="1376" height="768"></div>
+        <div class="card-content">
+          <span class="text-label mb-auto self-start" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 4px 12px; border-radius: 100px;">Item 02</span>
+          <div class="mt-6">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Mapa de Ajustes Prioritários</h3>
+            <div class="w-8 h-px mb-4" style="background: var(--border-medium);"></div>
+            <p class="text-body-sm text-secondary" style="font-size: 17px;">Você recebe uma devolutiva objetiva com os principais pontos que merecem atenção antes da implementação.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-deliverable">
+        <div class="card-image"><img src="assets/card-orientacao-implementacao.jpg" alt="Notebook com apresentação e documento revisado para orientação de implementação" loading="lazy" decoding="async" width="1376" height="768"></div>
+        <div class="card-content">
+          <span class="text-label mb-auto self-start" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 4px 12px; border-radius: 100px;">Item 03</span>
+          <div class="mt-6">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Orientação de implementação</h3>
+            <div class="w-8 h-px mb-4" style="background: var(--border-medium);"></div>
+            <p class="text-body-sm text-secondary" style="font-size: 17px;">Além da revisão do documento, você recebe orientação sobre como apresentar o regulamento para a equipe com mais clareza.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-deliverable">
+        <div class="card-image"><img src="assets/card-encontro-online.jpg" alt="Notebook em reunião online com documento compartilhado" loading="lazy" decoding="async" width="1376" height="768"></div>
+        <div class="card-content">
+          <span class="text-label mb-auto self-start" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 4px 12px; border-radius: 100px;">Item 04</span>
+          <div class="mt-6">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Encontro online de até 1 hora</h3>
+            <div class="w-8 h-px mb-4" style="background: var(--border-medium);"></div>
+            <p class="text-body-sm text-secondary" style="font-size: 17px;">Você participa de uma reunião pelo Zoom para entender a revisão, tirar dúvidas e receber direcionamento sobre os próximos passos.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-deliverable">
+        <div class="card-image"><img src="assets/card-analise-pontos-sensiveis.jpg" alt="Documento com lupa e marcações para análise de pontos sensíveis" loading="lazy" decoding="async" width="1376" height="768"></div>
+        <div class="card-content">
+          <span class="text-label mb-auto self-start" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 4px 12px; border-radius: 100px;">Item 05</span>
+          <div class="mt-6">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Análise de pontos sensíveis</h3>
+            <div class="w-8 h-px mb-4" style="background: var(--border-medium);"></div>
+            <p class="text-body-sm text-secondary" style="font-size: 17px;">A revisão observa clareza, lacunas, excessos, coerência e possíveis dificuldades de aplicação antes da apresentação à equipe.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-deliverable">
+        <div class="card-image"><img src="assets/card-prazo-60-dias.jpg" alt="Mesa organizada com calendário e documento para representar prazo de envio" loading="lazy" decoding="async" width="1376" height="768"></div>
+        <div class="card-content">
+          <span class="text-label mb-auto self-start" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 4px 12px; border-radius: 100px;">Item 06</span>
+          <div class="mt-6">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Prazo de até 60 dias</h3>
+            <div class="w-8 h-px mb-4" style="background: var(--border-medium);"></div>
+            <p class="text-body-sm text-secondary" style="font-size: 17px;">Você não precisa preencher tudo agora. Você terá até 60 dias para adaptar o modelo e enviar o documento para análise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: Process -->
+<section class="section-padding border-t border-b" style="border-color: var(--border-subtle);">
+  <div class="container-main">
+    <div class="max-w-[768px] mx-auto">
+      <h2 class="text-headline-lg text-center mb-12 md:mb-16 gold-heading">Como funciona</h2>
+      <div class="relative flex flex-col gap-8 md:gap-12">
+        <div class="timeline-line"></div>
+        <div class="relative grid grid-cols-[48px_1fr] md:grid-cols-[72px_1fr] gap-x-4 md:gap-x-8 items-start">
+          <div class="flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-full border" style="border-color: var(--border-medium); background: var(--surface-elevated); color: var(--gold); font-size: 17px; font-weight: 700;">1</div>
+          <div class="card-premium p-6 md:p-8">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Você preenche o regulamento no seu tempo</h3>
+            <p class="text-body-md text-secondary">Você terá até 60 dias para adaptar o modelo à realidade da sua empresa.</p>
+          </div>
+        </div>
+        <div class="relative grid grid-cols-[48px_1fr] md:grid-cols-[72px_1fr] gap-x-4 md:gap-x-8 items-start">
+          <div class="flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-full border" style="border-color: var(--border-medium); background: var(--surface-elevated); color: var(--gold); font-size: 17px; font-weight: 700;">2</div>
+          <div class="card-premium p-6 md:p-8">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Nossa equipe técnica analisa o documento</h3>
+            <p class="text-body-md text-secondary">Vamos observar clareza, lacunas, excessos, pontos sensíveis e possíveis dificuldades de aplicação.</p>
+          </div>
+        </div>
+        <div class="relative grid grid-cols-[48px_1fr] md:grid-cols-[72px_1fr] gap-x-4 md:gap-x-8 items-start">
+          <div class="flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-full border" style="border-color: var(--border-medium); background: var(--surface-elevated); color: var(--gold); font-size: 17px; font-weight: 700;">3</div>
+          <div class="card-premium p-6 md:p-8">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Você recebe um Mapa de Ajustes Prioritários</h3>
+            <p class="text-body-md text-secondary">Uma devolutiva prática com os principais pontos que merecem atenção antes de apresentar o regulamento à equipe.</p>
+          </div>
+        </div>
+        <div class="relative grid grid-cols-[48px_1fr] md:grid-cols-[72px_1fr] gap-x-4 md:gap-x-8 items-start">
+          <div class="flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-full border" style="border-color: var(--border-medium); background: var(--surface-elevated); color: var(--gold); font-size: 17px; font-weight: 700;">4</div>
+          <div class="card-premium p-6 md:p-8">
+            <h3 class="text-headline-md mb-3" style="color: var(--gold);">Você participa de um encontro online pelo Zoom</h3>
+            <p class="text-body-md text-secondary">Até 1 hora para entender a revisão, tirar dúvidas e receber orientação sobre a implementação.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 8: O que está incluso e Importante -->
+<section class="section-padding border-b" style="border-color: var(--border-subtle);">
+  <div class="container-main">
+    <div class="grid md:grid-cols-2 gap-8 md:gap-10">
+      <div class="card-premium p-6 md:p-10">
+        <div class="text-center mb-8">
+          <span class="text-label inline-block mb-4" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 6px 16px; border-radius: 100px;">Incluso</span>
+          <h3 class="text-headline-md mb-2">O que está incluso</h3>
+          <div class="divider-gold"></div>
+        </div>
+        <ul class="list-check">
+          <li style="font-size: 17px;">Revisão de 1 Regulamento Interno preenchido</li>
+          <li style="font-size: 17px;">análise de clareza, coerência e aplicabilidade</li>
+          <li>identificação de lacunas, excessos e pontos sensíveis</li>
+          <li style="font-size: 17px;">Mapa de Ajustes Prioritários</li>
+          <li style="font-size: 17px;">encontro online de até 1 hora pelo Zoom</li>
+          <li style="font-size: 17px;">orientação sobre comunicação e implementação</li>
+          <li style="font-size: 17px;">prazo de até 60 dias para envio do documento</li>
+        </ul>
+      </div>
+      <div class="card-premium p-6 md:p-10">
+        <div class="text-center mb-8">
+          <span class="text-label inline-block mb-4" style="color: #ffb4ab; border: 1px solid rgba(255,180,171,0.2); padding: 6px 16px; border-radius: 100px;">Atenção</span>
+          <h3 class="text-headline-md mb-2">Importante</h3>
+          <div class="divider-gold"></div>
+        </div>
+        <p class="text-body-md text-secondary mb-6">A Revisão Estratégica é feita sobre 1 Regulamento Interno preenchido a partir do modelo comprado.</p>
+        <p class="text-body-sm font-semibold text-secondary mb-4" style="font-size: 17px;">O que não está incluso:</p>
+        <ul class="list-cancel mb-6">
+          <li style="font-size: 17px;">criação do regulamento do zero</li>
+          <li style="font-size: 17px;">revisão ilimitada ou de múltiplos regulamentos</li>
+          <li style="font-size: 17px;">consultoria trabalhista completa</li>
+          <li>acompanhamento contínuo</li>
+          <li style="font-size: 17px;">representação jurídica</li>
+          <li style="font-size: 17px;">garantia de ausência de processos</li>
+        </ul>
+        <p class="text-body-sm font-semibold text-secondary text-center" style="font-size: 17px;">Nenhum regulamento elimina todos os riscos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 8.5: Por que esse valor -->
+<section class="section-padding border-t" style="border-color: var(--border-subtle);">
+  <div class="container-main">
+    <div class="max-w-3xl mx-auto text-center">
+      <h3 class="text-headline-lg mb-5 gold-heading">Por que essa revisão tem esse valor?</h3>
+      <div class="divider-gold mb-6"></div>
+      <div class="text-center space-y-5 text-body-md text-secondary" style="font-size: 17px;">
+        <p>Porque não é apenas alguém "dando uma olhada" no seu documento. Essa revisão envolve análise humana, leitura individual do seu regulamento, identificação de pontos sensíveis, preparação de um mapa de ajustes e um encontro online de até 1 hora para orientar a implementação.</p>
+        <p>Você está adicionando uma segunda camada de análise antes de transformar o regulamento em regra oficial dentro da sua empresa.</p>
+        <p>O objetivo é chegar à apresentação para a equipe com mais clareza, critério e segurança.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 9: Final Pitch/Pricing -->
+<section id="final-offer" class="section-padding pb-20 md:pb-28">  <div class="container-main text-center">    <div class="card-premium checkout-card max-w-2xl mx-auto p-5 md:p-14">
+      <span class="text-label inline-block mb-4" style="color: var(--gold); border: 1px solid var(--border-medium); padding: 6px 16px; border-radius: 100px;">Oferta Exclusiva de Upgrade</span>
+      <div class="w-full max-w-md mx-auto mb-6">
+        <div class="product-mockup" aria-label="Mockup realista da revisão de 1 Regulamento Interno preenchido">
+          <img src="assets/mockup-rii-review-ugc.jpg" alt="Mesa de trabalho com tablet exibindo um único regulamento interno em revisão" width="1376" height="768" loading="lazy" decoding="async">
+          <span class="product-mockup-badge"><span class="material-symbols-outlined text-base">fact_check</span>Revisão de 1 regulamento</span>
+        </div>
+      </div>
+      <h3 class="text-headline-lg mb-3 gold-heading">Adicione agora ao seu pedido</h3>
+      <p class="text-body-md font-semibold text-secondary mb-2" style="font-size: 17px;">Revisão Estratégica de Implementação do Regulamento Interno</p>
+      <p class="text-body-sm text-muted mb-10 max-w-lg mx-auto leading-relaxed" style="font-size: 17px;">Você garante hoje uma análise humana do seu regulamento, um Mapa de Ajustes Prioritários e um encontro online de até 1 hora para orientar a implementação.</p>
+      <div class="price-panel rounded-2xl p-6 md:p-8 mb-8 max-w-md mx-auto" data-cash-price="1497" data-installments="12">
+        <p class="text-muted text-body-md mb-2">Investimento</p>
+        <p class="text-headline-lg gold-text-gradient mb-2 leading-tight"><span data-installments-count>12</span>x de <span data-installment-price>R$ 124,75</span></p>
+        <p class="text-body-md text-secondary">ou <span data-cash-price-display>R$ 1.497,00</span> à vista</p>
+      </div>
+      <button class="btn-primary mb-6"><span class="cta-label-long">SIM, QUERO A REVISÃO ESTRATÉGICA</span><span class="cta-label-short">QUERO A PROPOSTA</span></button>
+      <div class="flex flex-col items-center gap-2 mb-6">
+        <div><span class="secure-line text-body-sm" style="font-size: 14px;"><span class="material-symbols-outlined">lock</span><span>Transação 100% segura com criptografia bancária.</span></span></div>
+        <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1"><span class="text-body-sm text-muted" style="font-size: 14px;">Processado com segurança por</span><img src="assets/Logo+hotmart+branco-640w.webp" alt="Hotmart" class="h-5 w-auto inline-block flex-shrink-0" style="opacity: 0.85;" width="640" height="153" loading="lazy" decoding="async"></div>
+      </div>
+      <p class="text-body-sm max-w-lg mx-auto" style="color: var(--gold-dim); font-size: 15px;">Para revisar meu regulamento antes de apresentar à equipe. Você terá até 60 dias para preencher e enviar o documento.</p>
+    </div>
+        <!-- Decline toast sutil -->
+    <div class="text-center mt-10">
+      <button class="decline-toast" onclick="scrollToNoThanks(); return false;">
+        <span class="material-symbols-outlined decline-toast-icon">close</span>
+        <span>Não quero esta oferta, continuar apenas com a compra principal.</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Section 10: Guarantee -->
+<section class="guarantee-section">
+  <div class="container-main">
+    <div class="guarantee-content">
+      <img src="assets/selo-garantia.webp" alt="7 Dias de Garantia" class="guarantee-seal">
+      <h2 class="text-headline-lg gold-heading guarantee-title">O risco é todo meu</h2>
+      <div class="guarantee-copy">
+        <p>Você tem 7 dias para decidir. Eu sei que contratar uma revisão estratégica pode gerar dúvidas. Por isso, você pode adicionar a Revisão Estratégica de Implementação do Regulamento Interno agora e terá 7 dias para solicitar reembolso, desde que ainda não tenha enviado o regulamento para análise. Sem burocracia.</p>
+        <p>Depois que o regulamento for enviado para revisão, a análise será considerada iniciada, pois envolve tempo técnico, análise individual e reserva de agenda. A única coisa que você pode perder é a chance de implementar o seu Regulamento Interno com mais clareza, critério e segurança.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 10.5: Compact CTA -->
+<section class="guarantee-cta-section">
+  <div class="container-main">
+    <div class="guarantee-cta-wrap">
+      <button class="btn-primary guarantee-cta-button"><span class="cta-label-long">SIM, QUERO A REVISÃO ESTRATÉGICA</span><span class="cta-label-short">QUERO A PROPOSTA</span></button>
+      <p class="guarantee-cta-note">Você poderá enviar o documento depois. Prazo de envio: até 60 dias após a compra. Inclui análise humana, Mapa de Ajustes Prioritários e encontro online de até 1 hora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-figma" aria-label="Rodapé">
+  <div class="footer-figma-container">
+    <div class="footer-figma-logo-row">
+      <img class="footer-figma-logo" src="assets/logo-michelle-coelho-footer.png" alt="Michelle Coelho" width="280" height="142" loading="lazy" decoding="async">
+    </div>
+    <p class="footer-figma-copy footer-figma-desktop">© 2026 Revisão Estratégica de Implementação do Regulamento Interno. Todos os direitos reservados.</p>
+    <p class="footer-figma-copy footer-figma-mobile">© 2026 Revisão Estratégica de Implementação do Regulamento Interno. Todos os direitos reservados.</p>
+    <p class="footer-figma-legal footer-figma-desktop">Michelle Coelho - Consultoria Empresarial Trabalhista | CNPJ 42.735.832/0001-04 | <a class="footer-figma-email" href="mailto:michelle@michellecoelho.com.br">michelle@michellecoelho.com.br</a></p>
+    <p class="footer-figma-legal footer-figma-mobile">Michelle Coelho - Consultoria Empresarial Trabalhista<br>| CNPJ 42.735.832/0001-04 |<br><a class="footer-figma-email" href="mailto:michelle@michellecoelho.com.br">michelle@michellecoelho.com.br</a></p>
+  </div>
+</footer>
+
+
+<!-- Sticky Decline Bar -->
+<div class="decline-bar" id="declineBar">
+  <div class="decline-bar-content">
+    <span class="decline-bar-text">Você pode continuar apenas com o Regulamento Interno Inteligente.</span>
+    <button class="decline-bar-link" onclick="scrollToOffer(); return false;">Ver oferta novamente</button>
+  </div>
+</div>
+
+<script>
+  // Price text is derived from the cash amount configured in the pricing panel.
+  const currencyFormatter = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  document.querySelectorAll('.price-panel').forEach(panel => {
+    const cashPrice = Number(panel.dataset.cashPrice);
+    const installments = Number(panel.dataset.installments);
+    if (!Number.isFinite(cashPrice) || !Number.isFinite(installments) || installments <= 0) return;
+
+    const installmentValue = cashPrice / installments;
+    panel.querySelector('[data-installments-count]').textContent = String(installments);
+    panel.querySelector('[data-installment-price]').textContent = currencyFormatter.format(installmentValue);
+    panel.querySelector('[data-cash-price-display]').textContent = currencyFormatter.format(cashPrice);
+  });
+
+  // Micro-interactions
+  document.querySelectorAll('button').forEach(button => {
+    button.addEventListener('mousedown', () => {
+      button.style.transform = 'scale(0.98)';
+      button.style.opacity = '0.9';
+    });
+    button.addEventListener('mouseup', () => {
+      button.style.transform = 'scale(1)';
+      button.style.opacity = '1';
+    });
+  });
+  
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Sticky decline bar
+  const declineBar = document.getElementById('declineBar');
+  let barVisible = false;
+  
+  function scrollToNoThanks() {
+    const noThanksBtn = document.querySelector('#final-offer .decline-toast');
+    if (noThanksBtn) {
+      noThanksBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      noThanksBtn.style.color = 'var(--gold)';
+      setTimeout(() => { noThanksBtn.style.color = ''; }, 2000);
+    }
+  }
+  
+  function scrollToOffer() {
+    const offerSection = document.getElementById('final-offer');
+    if (offerSection) {
+      offerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  
+  // Show bar after scrolling past first offer section
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroHeight = document.querySelector('section.pt-4')?.offsetHeight || 600;
+    
+    // Show after passing hero + first offer, hide when near bottom CTA
+    const shouldShow = scrollY > heroHeight + 200 && scrollY < document.body.scrollHeight - window.innerHeight - 400;
+    
+    if (shouldShow && !barVisible) {
+      declineBar.classList.add('visible');
+      barVisible = true;
+    } else if (!shouldShow && barVisible) {
+      declineBar.classList.remove('visible');
+      barVisible = false;
+    }
+  });
+  
+  // Hide bar when user clicks main CTA
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.addEventListener('click', () => {
+      declineBar.classList.remove('visible');
+      barVisible = false;
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
